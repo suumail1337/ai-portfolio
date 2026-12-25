@@ -33,8 +33,24 @@ for(const [key,title,type,kind,desc,demo,time] of projects){
  card.innerHTML='<div class="thumb"><img loading="lazy" class="'+key+'" src="'+key+'.webp" alt="">'+(time?'<span class="badge"><svg aria-hidden="true"><use href="#play"/></svg>'+time+'</span>':'')+'</div><div class="meta"><b>'+title+'</b><span>'+(demo?'Демо · ':'')+kind+'</span></div>';
  card.onclick=()=>show(key);$('.grid').append(card)
 }
-all('.filters button').forEach((btn,i)=>btn.onclick=()=>{
- all('.filters button').forEach(n=>n.setAttribute('aria-pressed',n===btn));all('.card').forEach(c=>c.hidden=!!i&&c.dataset.kind!==btn.textContent);
+const bot=$('#bot'),filters=all('.filters button');
+function revealBot(){
+ if(bot.hidden)filters[0].click();
+ bot.focus({preventScroll:true});
+ bot.scrollIntoView({block:'start'});
+}
+$('nav a[href="#bot"]').addEventListener('click',revealBot);
+window.addEventListener('hashchange',()=>{if(location.hash==='#bot' && bot.hidden)revealBot()});
+all('.botModes button').forEach(button=>button.onclick=()=>{
+ for(const option of all('.botModes button')){
+  option.setAttribute('aria-pressed',option===button);
+  document.getElementById(option.getAttribute('aria-controls')).hidden=option!==button;
+ }
+});
+filters.forEach((btn,i)=>btn.onclick=()=>{
+ filters.forEach(n=>n.setAttribute('aria-pressed',n===btn));
+ all('[data-kind]').forEach(c=>c.hidden=!!i&&c.dataset.kind!==btn.textContent);
+ $('.grid').hidden=!!i&&btn.textContent===bot.dataset.kind;
 });
 let idx=0;
 function move(delta){
@@ -50,6 +66,13 @@ $('#search').onclick=()=>{
  const input=$('.searchbox input'),list=$('.results');
  function find(){
  list.replaceChildren();let q=input.value.trim().toLowerCase();
+ const keywords='телеграм бот телеграм-бот тг бот telegram bot ии ai joni ai studio креативная студия идеи промпты нейросеть чат бот трейлер '+bot.textContent;
+ if(!q || keywords.toLowerCase().includes(q)){
+  const result=document.createElement('button');
+  result.innerHTML='<i class="botIcon"><svg aria-hidden="true"><use href="#tg"/></svg></i><span>Telegram-бот с нейросетью<small>Креативная студия и чат</small></span>';
+  result.onclick=()=>{modal.close();location.hash='bot';revealBot()};
+  list.append(result);
+ }
  for(let [key,title,type,kind,desc] of projects){
  if(![title,type,kind,desc].join(' ').toLowerCase().includes(q))continue;
  let btn=document.createElement('button');

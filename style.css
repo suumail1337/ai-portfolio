@@ -81,5 +81,63 @@ footer{padding:38px 0}.links{align-items:flex-start;flex-direction:column;gap:14
 @media(max-width:570px){.grid{grid-template-columns:1fr}.meta{margin-top:9px}}
 @media(max-width:370px){.hero{--gap:14px}.headtools .action{font-size:10px;padding-left:11px;gap:5px}.row .action{padding-left:10px;font-size:10px;gap:6px}.filters button{padding:8px;font-size:12px}.featureCard{padding:12px}.lead p{font-size:.85rem}.headline{bottom:32%}.brand{font-size:21px}.note{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
-
+/* Interactive Telegram portfolio project */
+.botProject{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;isolation:isolate;overflow:hidden;border-radius:1.65vw;background:#1b110d;border:var(--border);margin-bottom:2.2vw;scroll-margin:24px}
+.botProject:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.botInfo{padding:3.1vw;align-self:center}
+.botName,.botActions,.botModes{display:flex;align-items:center}
+.botName{width:fit-content;gap:.55em;font-size:clamp(13px,1.03vw,24px);color:#ffaf7d}
+.botName:hover{text-decoration:underline}
+.botName svg{width:1.4em;height:1.4em}
+.botInfo h3{font-size:clamp(36px,4.2vw,112px);line-height:1.04;letter-spacing:-.065em;font-weight:520;margin:1.9vw 0 1.2vw}
+.botInfo h3 span{color:var(--orange)}
+.botInfo p{font-size:clamp(15px,1.22vw,28px);letter-spacing:-.018em;line-height:1.5;max-width:40ch;color:#f0ded2}
+.botActions{gap:10px;margin:2vw 0 1.5vw;flex-wrap:wrap}
+.botActions .orange{color:#231008}
+.botProject small{font-size:clamp(11px,.87vw,20px);line-height:1.45;display:block;color:var(--dim)}
+.botDemo{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.3vw;padding:2.65vw;background:radial-gradient(ellipse at 85% 15%,#ffa052 0%,#ee611d 31%,#893110 64%,#31150b 92%)}
+.botDemo:before{content:'';position:absolute;inset:-25%;transform:rotate(-30deg);background:repeating-radial-gradient(ellipse 55% 29% at 62% 37%,transparent 0 8%,#ffecd230 8.15%,transparent 8.38%);z-index:-1}
+.botModes{border:1px solid #ffffff42;background:#281009b5;border-radius:99px;padding:4px}
+.botModes button{font-size:clamp(13px,.98vw,22px);padding:.58em 1.28em;border-radius:99px;font-weight:650}
+.botModes button[aria-pressed=true]{background:var(--milk);color:#190e08}
+.botModes button:hover:not([aria-pressed=true]){background:#fff2}
+.botExamples{width:100%;display:grid;font-size:clamp(14px,1.06vw,24px);letter-spacing:-.012em;line-height:1.43}
+.botExamples>div{grid-area:1/1;display:flex;flex-direction:column;gap:.85em;justify-content:center}
+.botExamples>div[hidden]{display:flex!important;visibility:hidden}
+.botExamples p,.botReply{padding:.94em 1.18em;box-shadow:0 12px 35px #46190422}
+.botExamples p{background:#29160f;color:white;border-radius:1.4em 1.4em .24em 1.4em;max-width:81%;align-self:flex-end}
+.botReply{background:var(--milk);color:#25120b;max-width:93%;align-self:flex-start;border-radius:1.4em 1.4em 1.4em .24em}
+.botReply b{font-size:1.22em;letter-spacing:-.035em}
+.botReply div{display:grid;grid-template-columns:4.45em auto;margin-top:.62em}
+.botReply time{font-weight:750;color:#aa3900}
+.botDemo small{color:#fff4e9;text-shadow:0 1px 3px #4e1b08}
+.botIcon{width:80px;aspect-ratio:1.5;display:grid;place-items:center;border-radius:8px;background:var(--orange)}
+.botIcon svg{width:50%;height:50%}
+@media(min-width:741px) and (max-width:1100px){
+ nav a{padding-inline:.98vw}
+ .botInfo,.botDemo{padding:2.3vw}
+ .botActions .action{font-size:10px;gap:5px;padding-left:12px}
+ .botActions{gap:6px}
+ .botExamples{font-size:13px}
+ .botExamples p,.botReply{max-width:97%}
+}
+@media(max-width:740px){
+ .botProject{grid-template-columns:100%;border-radius:20px;margin-bottom:28px}
+ .botInfo,.botDemo{padding:clamp(17px,5vw,32px)}
+ .botInfo h3{font-size:clamp(34px,9vw,52px);margin:18px 0 14px}
+ .botInfo p{max-width:none}
+ .botActions{margin:21px 0 14px;gap:7px}
+ .botActions .action{font-size:clamp(10px,2.6vw,13px);gap:7px;padding-left:12px}
+ .botDemo{gap:18px;padding-block:24px}
+ .botExamples{max-width:440px}
+ .botExamples p{max-width:92%}
+ .botReply{max-width:98%}
+ .filters button{padding:9px 2.4vw;font-size:clamp(11px,3vw,14px)}
+}
+@media(min-width:741px) and (max-width:835px){nav{left:42%}}
+@media(max-width:365px){
+ .headline{bottom:34%}
+ .headtools{gap:4px}
+ .botActions .action{width:100%;font-size:11px}
+ .filters button{padding-inline:1.6vw}
+}
